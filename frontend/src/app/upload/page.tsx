@@ -17,7 +17,7 @@ function downloadText(filename: string, text: string, mime = "text/csv") {
 function csvCell(value: string | number | null): string {
   if (value === null || value === undefined) return "";
   const s = String(value);
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return /[\",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
 export default function UploadPage() {
@@ -191,24 +191,24 @@ export default function UploadPage() {
 
       {result && (
         <div>
-          <div className="summary-grid">
-            <div className="summary-card">
+          <div className="summary-strip">
+            <div className="summary-cell">
               <b>{result.scored} / {result.total_rows}</b>
               <span>patients scored</span>
             </div>
-            <div className="summary-card high">
+            <div className="summary-cell high">
               <b>{result.summary.high}</b>
               <span>high risk</span>
             </div>
-            <div className="summary-card medium">
+            <div className="summary-cell medium">
               <b>{result.summary.medium}</b>
               <span>medium risk</span>
             </div>
-            <div className="summary-card low">
+            <div className="summary-cell low">
               <b>{result.summary.low}</b>
               <span>low risk</span>
             </div>
-            <div className="summary-card failed">
+            <div className="summary-cell failed">
               <b>{result.failed}</b>
               <span>failed rows</span>
             </div>

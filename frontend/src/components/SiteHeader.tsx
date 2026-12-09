@@ -104,13 +104,13 @@ export default function SiteHeader() {
           <span className="wordmark-text">HeartRisk</span>
         </Link>
 
-        <div className="segmented" role="navigation" aria-label="Sections">
+        <div className="nav-links" role="navigation" aria-label="Sections">
           {SEGMENTS.map((s) => {
             const active = s.match(pathname ?? "/");
             return (
-              <Link key={s.href} href={s.href} className={active ? "seg active" : "seg"} aria-current={active ? "page" : undefined}>
-                <span className="seg-icon">{s.icon}</span>
-                <span className="seg-label">{s.label}</span>
+              <Link key={s.href} href={s.href} className={active ? "nav-link active" : "nav-link"} aria-current={active ? "page" : undefined}>
+                <span className="nav-icon">{s.icon}</span>
+                <span className="nav-label">{s.label}</span>
               </Link>
             );
           })}

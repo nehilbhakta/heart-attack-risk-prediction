@@ -46,8 +46,9 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
   return (
     <div>
       <p>
-        <Link href="/">← All patients</Link>
+        <Link href="/" className="back-link">← All patients</Link>
       </p>
+      <p className="section-label">Patient record · Simulated</p>
       <h1>
         {patient.label} <span className="badge sim">Simulated</span>
       </h1>
@@ -93,29 +94,39 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
         </div>
         <div className="detail-card">
           <h3>7-day averages</h3>
-          <p>Heart rate: {patient.avg_heart_rate ? Math.round(patient.avg_heart_rate) : "—"} bpm</p>
-          <p>Systolic BP: {patient.avg_systolic ? Math.round(patient.avg_systolic) : "—"} mm Hg</p>
-          <p>Sleep: {patient.avg_sleep ? patient.avg_sleep.toFixed(1) : "—"} hrs/night</p>
-          <p>Active days: {patient.active_days ?? 0} / 7</p>
+          <div className="kv"><span>Heart rate</span><span>{patient.avg_heart_rate ? `${Math.round(patient.avg_heart_rate)} bpm` : "—"}</span></div>
+          <div className="kv"><span>Systolic BP</span><span>{patient.avg_systolic ? `${Math.round(patient.avg_systolic)} mm Hg` : "—"}</span></div>
+          <div className="kv"><span>Sleep</span><span>{patient.avg_sleep ? `${patient.avg_sleep.toFixed(1)} hrs/night` : "—"}</span></div>
+          <div className="kv"><span>Active days</span><span>{patient.active_days ?? 0} / 7</span></div>
         </div>
         <div className="detail-card">
           <h3>Clinical features used by the model</h3>
-          <p>Cholesterol {patient.chol} mg/dl · Resting BP {patient.trestbps} · Max heart rate {patient.thalach}</p>
-          <p>Chest pain type {patient.cp} · Exercise angina {patient.exang ? "yes" : "no"} · ST depression {patient.oldpeak} · Vessels {patient.ca} · Thal {patient.thal}</p>
+          <div className="kv"><span>Cholesterol</span><span>{patient.chol} mg/dl</span></div>
+          <div className="kv"><span>Resting BP</span><span>{patient.trestbps} mm Hg</span></div>
+          <div className="kv"><span>Max heart rate</span><span>{patient.thalach} bpm</span></div>
+          <div className="kv"><span>Chest pain type</span><span>{patient.cp}</span></div>
+          <div className="kv"><span>Exercise angina</span><span>{patient.exang ? "Yes" : "No"}</span></div>
+          <div className="kv"><span>ST depression</span><span>{patient.oldpeak}</span></div>
+          <div className="kv"><span>Vessels</span><span>{patient.ca}</span></div>
+          <div className="kv"><span>Thal</span><span>{patient.thal}</span></div>
         </div>
       </div>
 
-      <p className="section-label">Why this score</p>
-      <h2 className="section-title">What is driving this score?</h2>
-      <ul className="factors">
+      <div className="section-head">
+        <p className="section-label">Why this score</p>
+        <h2 className="section-title">What is driving this score?</h2>
+      </div>
+      <ol className="factors">
         {patient.contributions.map((c) => (
           <li key={c}>{c}</li>
         ))}
-      </ul>
+      </ol>
 
-      <p className="section-label">Vitals</p>
-      <h2 className="section-title">Heart rate over 7 days</h2>
-      <p className="muted">Resting heart rate is usually 60–100 bpm. Bars outside that range are shown in red.</p>
+      <div className="section-head">
+        <p className="section-label">Vitals</p>
+        <h2 className="section-title">Heart rate over 7 days</h2>
+        <p className="muted">Resting heart rate is usually 60–100 bpm. Bars outside that range are shown in red.</p>
+      </div>
       <div className="vital-bars">
         {patient.vitals.map((v) => {
           const inRange = v.heart_rate >= 60 && v.heart_rate <= 100;
@@ -132,32 +143,36 @@ export default function PatientPage({ params }: { params: Promise<{ id: string }
         })}
       </div>
 
-      <p className="section-label">Log</p>
-      <h2 className="section-title">Daily vitals</h2>
-      <table className="data">
-        <thead>
-          <tr>
-            <th>Day</th>
-            <th>Heart rate</th>
-            <th>Blood pressure</th>
-            <th>Sleep</th>
-            <th>Active</th>
-          </tr>
-        </thead>
-        <tbody>
-          {patient.vitals.map((v) => (
-            <tr key={v.day}>
-              <td>Day {v.day}</td>
-              <td>{v.heart_rate} bpm</td>
-              <td>
-                {v.systolic}/{v.diastolic}
-              </td>
-              <td>{v.sleep_hours} hrs</td>
-              <td>{v.active ? "Yes" : "No"}</td>
+      <div className="section-head">
+        <p className="section-label">Log</p>
+        <h2 className="section-title">Daily vitals</h2>
+      </div>
+      <div className="table-wrap">
+        <table className="data">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Heart rate</th>
+              <th>Blood pressure</th>
+              <th>Sleep</th>
+              <th>Active</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {patient.vitals.map((v) => (
+              <tr key={v.day}>
+                <td>Day {v.day}</td>
+                <td>{v.heart_rate} bpm</td>
+                <td>
+                  {v.systolic}/{v.diastolic}
+                </td>
+                <td>{v.sleep_hours} hrs</td>
+                <td>{v.active ? "Yes" : "No"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <div className="toolbar">
         <button onClick={simulate} disabled={busy}>
