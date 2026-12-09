@@ -1,5 +1,13 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+// In the browser, call the same-origin /api proxy (see next.config.ts
+// rewrites) instead of the backend directly: the backend's CORS allow-list
+// only includes the production frontend origin, so any other origin
+// (e.g. Vercel preview deployments) would be blocked by the browser.
+// Server-side fetches (homepage) still call the backend directly, where
+// CORS does not apply.
+const BASE_URL = typeof window === "undefined" ? API_URL : "";
+
 export type RiskBand = "low" | "medium" | "high";
 
 export type Patient = {
@@ -115,7 +123,7 @@ export type PatientFeatures = {
 };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(`${BASE_URL}${path}`, {
     ...init,
     headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
   });
@@ -141,7 +149,7 @@ export const api = {
   predictBatch: async (file: File): Promise<BatchResult> => {
     const form = new FormData();
     form.append("file", file);
-    const res = await fetch(`${API_URL}/api/predict-batch`, {
+    const res = await fetch(`${BASE_URL}/api/predict-batch`, {
       method: "POST",
       body: form,
     });
