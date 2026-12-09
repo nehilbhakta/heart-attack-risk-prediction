@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Manrope } from "next/font/google";
+import { Manrope, Fraunces } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 
 const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
+const fraunces = Fraunces({ subsets: ["latin"], display: "swap", variable: "--font-display", weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nehilbhakta-heartrisk.vercel.app"),
@@ -39,15 +40,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={`${manrope.variable} ${fraunces.variable}`}>
       <body>
         <SiteHeader />
         <main>{children}</main>
         <footer className="disclaimer">
-          Demo / educational project with simulated patients. The model is trained
-          on the UCI Cleveland heart disease dataset (303 rows). This is not a
-          medical device and must not be used for clinical decisions — always
-          consult a qualified clinician.
+          <p className="foot-label">About this demo</p>
+          <p>
+            Demo / educational project with simulated patients. The model is trained
+            on the UCI Cleveland heart disease dataset (303 rows). This is not a
+            medical device and must not be used for clinical decisions — always
+            consult a qualified clinician.
+          </p>
         </footer>
       </body>
     </html>
